@@ -172,40 +172,6 @@
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(wrap);
   }
 
-  /* ---------- Cursor: un nodo que se estira con una línea ---------- */
-  function initCursor() {
-    const c = $('.cursor');
-    const dot = $('.cursor__dot', c), trail = $('.cursor__trail', c), line = $('.cursor__line', c);
-    let mx = -100, my = -100, tx = -100, ty = -100, speed = 0.2;
-    root.classList.add('has-cursor');
-
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      c.classList.remove('is-hidden');
-    }, { passive: true });
-    d.addEventListener('pointerleave', () => c.classList.add('is-hidden'));
-    d.addEventListener('pointerover', (e) => {
-      const t = e.target instanceof Element ? e.target : null;
-      const link = !!(t && t.closest('a, button, [data-magnetic], label, select'));
-      c.classList.toggle('is-link', link);
-      c.classList.toggle('is-dark', !!(t && t.closest('.section--dark, .site-footer, .service-card--dark')));
-      speed = link ? 0.09 : 0.2; // en links el nodo tarda más: la línea se estira
-    });
-
-    (function frame() {
-      tx = lerp(tx, mx, speed);
-      ty = lerp(ty, my, speed);
-      const dx = mx - tx, dy = my - ty;
-      const len = Math.hypot(dx, dy);
-      const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      trail.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      line.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${ang}deg) scaleX(${(len / 100).toFixed(3)})`;
-      requestAnimationFrame(frame);
-    })();
-  }
-
   /* ---------- Botones magnéticos ---------- */
   function initMagnetic() {
     $$('[data-magnetic]').forEach((el) => {
@@ -426,7 +392,6 @@
 
   initTilt();
   if (finePointer) {
-    initCursor();
     initMagnetic();
   }
 

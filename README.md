@@ -28,7 +28,7 @@ tools/                og.html e icon.html: fuentes para regenerar og.png y los f
 - Sin JavaScript, todo el contenido se ve (las animaciones se agregan desde el JS).
 - `prefers-reduced-motion`: no se cargan GSAP ni Lenis; sin pin, sin scroll horizontal y sin 3D. Solo fades suaves.
 - Mobile y táctil: sin Lenis, sin pin; "Qué hacemos" es un carrusel nativo deslizable con el dedo; el logo flota solo.
-- Desktop con mouse: tilt 3D del logo, cursor personalizado, botones magnéticos, sección fijada y scroll horizontal.
+- Desktop con mouse: tilt 3D del logo, botones magnéticos, sección fijada y scroll horizontal.
 
 ## Pendientes (TODO)
 

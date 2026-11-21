@@ -476,19 +476,6 @@ section { position: relative; }
 .site-footer__legal { border-top: 1px solid rgba(246, 240, 227, .15); margin-top: 3rem; padding-top: 1.5rem; font-size: .9rem; color: var(--text-on-dark-muted); }
 .site-footer__legal p { margin: 0; }
 
-/* ---------- Cursor personalizado ---------- */
-.cursor { display: none; }
-.has-cursor .cursor { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
-.has-cursor, .has-cursor a, .has-cursor button, .has-cursor .flip { cursor: none; }
-.has-cursor input, .has-cursor textarea, .has-cursor select { cursor: auto; }
-.cursor__dot, .cursor__trail, .cursor__line { position: absolute; left: 0; top: 0; will-change: transform; }
-.cursor__dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--c-atardecer); }
-.cursor__trail { width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid var(--c-verde); opacity: .55; transition: opacity .3s; }
-.cursor__line { width: 100px; height: 2px; margin-top: -1px; background: var(--c-atardecer); transform-origin: 0 50%; opacity: .7; }
-.cursor.is-link .cursor__trail { opacity: 1; border-color: var(--c-atardecer); }
-.cursor.is-dark .cursor__trail { border-color: var(--c-arena); }
-.cursor.is-hidden { opacity: 0; }
-
 /* ---------- Movimiento reducido: fades simples ---------- */
 .rm-fade { opacity: 0; transition: opacity .8s ease; }
 .rm-fade.is-in { opacity: 1; }
