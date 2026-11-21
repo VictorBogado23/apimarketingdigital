@@ -1,0 +1,62 @@
+/* ==========================================================================
+   BRANDING PROVISORIO — API Marketing Digital
+   --------------------------------------------------------------------------
+   Todo el branding vive acá: colores, tipografías y radios.
+   Cuando llegue el branding definitivo:
+     1. Cambiá los valores de este archivo.
+     2. Si cambian las tipografías, actualizá también el <link> de Google Fonts
+        en index.html (buscá "BRAND:FONTS").
+     3. Reemplazá los logos de assets/brand/ y el bloque "BRAND:LOGO-HERO"
+        de index.html (ver README.md).
+   TODO BRAND: reemplazar por el branding definitivo.
+   ========================================================================== */
+
+:root {
+  /* Paleta inspirada en los Esteros del Iberá -------------------------- */
+  --c-verde: #1d4a3a;        /* verde profundo (estero) */
+  --c-verde-2: #2c6a52;      /* verde medio */
+  --c-agua: #2b7c8c;         /* azul agua (laguna) — decorativo y fondos */
+  --c-agua-texto: #1c6371;   /* azul agua para texto sobre arena (AA) */
+  --c-agua-claro: #cfe6e6;   /* agua muy clara */
+  --c-arena: #f6f0e3;        /* fondo claro principal */
+  --c-arena-2: #ece2cd;      /* arena más tostada */
+  --c-atardecer: #e8693f;    /* acento atardecer (coral) */
+  --c-atardecer-claro: #f6b48f;
+  --c-atardecer-texto: #a8431f; /* coral oscuro para texto sobre arena (AA) */
+
+  /* Neutros */
+  --c-tinta: #17221d;        /* texto principal */
+  --c-tinta-suave: #4b5a53;  /* texto secundario (AA sobre arena) */
+  --c-blanco: #fffdf8;
+  --c-borde: rgba(23, 34, 29, 0.14);
+
+  /* Roles (usá estos en los componentes) ------------------------------- */
+  --bg: var(--c-arena);
+  --bg-alt: var(--c-arena-2);
+  --bg-dark: var(--c-verde);
+  --text: var(--c-tinta);
+  --text-muted: var(--c-tinta-suave);
+  --text-on-dark: #f6f0e3;
+  --text-on-dark-muted: #c9d8cf;
+  --accent: var(--c-atardecer);
+  --accent-ink: #1b140f;      /* texto sobre el botón coral (contraste 6:1) */
+  --link: var(--c-agua-texto);
+  --focus: #e8693f;
+
+  /* Logo: colores de cada parte */
+  --logo-letras: var(--c-verde);
+  --logo-nodo-marca: var(--c-agua);
+  --logo-nodo-cliente: var(--c-atardecer);
+  --logo-linea: var(--c-verde);
+
+  /* Tipografías (BRAND:FONTS) ------------------------------------------ */
+  --font-display: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Formas */
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+  --shadow: 0 10px 30px -12px rgba(23, 34, 29, 0.25);
+}

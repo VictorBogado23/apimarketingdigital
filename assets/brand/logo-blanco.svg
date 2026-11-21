@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 130" role="img" aria-label="API Marketing Digital">
+  <!-- LOGO PROVISORIO — TODO BRAND: reemplazar por el logo definitivo -->
+  <g fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 112V66a40 40 0 0 1 80 0v46M22 84h80"/>
+    <path d="M132 112V50a28 28 0 0 1 28-28h2a26 26 0 0 1 0 52h-12"/>
+  </g>
+  <path d="M222 28v76" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="222" cy="28" r="12" fill="#ffffff"/>
+  <circle cx="222" cy="104" r="12" fill="#ffffff"/>
+</svg>
