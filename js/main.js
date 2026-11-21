@@ -298,9 +298,6 @@
       }
     });
 
-    // Regiones
-    gsap.from('.regions__line', { scaleX: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.regions', start: 'top 90%', once: true } });
-
     const mm = gsap.matchMedia();
 
     /* ----- DESKTOP: pin, scroll horizontal, dashboard con scrub ----- */

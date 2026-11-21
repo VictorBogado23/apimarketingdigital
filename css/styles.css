@@ -331,9 +331,6 @@ section { position: relative; }
 }
 .no-js .aud-card { cursor: default; }
 
-.regions { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 3.5rem; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--c-verde); }
-.regions__item { display: inline-flex; align-items: center; gap: .7rem; }
-.regions__line { width: min(220px, 22vw); height: 3px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--c-verde) 0 8px, transparent 8px 14px); transform-origin: left; }
 
 @media (max-width: 1000px) { .audience__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
@@ -342,8 +339,6 @@ section { position: relative; }
   .aud-card__title { margin-top: 1.25rem; }
   .js .aud-card__text { display: none; }
   .js .aud-card[aria-expanded="true"] .aud-card__text { display: block; }
-  .regions { flex-direction: column; gap: .6rem; }
-  .regions__line { width: 3px; height: 36px; background: repeating-linear-gradient(180deg, var(--c-verde) 0 8px, transparent 8px 14px); }
 }
 
 /* ---------- 5. DATOS ---------- */
