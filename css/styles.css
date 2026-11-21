@@ -205,41 +205,6 @@ section { position: relative; }
   .photo-ring { width: min(44vw, 200px); }
 }
 
-/* ---------- 1. CONECTAMOS ---------- */
-.connect { padding-block: clamp(5rem, 10vw, 8rem); overflow: hidden; }
-.connect__pin { display: flex; align-items: center; }
-.connect .container { width: min(1180px, 100% - 2 * clamp(1.25rem, 4vw, 3rem)); }
-.connect__scene { display: flex; align-items: center; gap: 1rem; margin-block: clamp(2.5rem, 6vw, 4.5rem); }
-.connect__node { display: flex; flex-direction: column; align-items: center; gap: .9rem; flex: none; width: 120px; text-align: center; }
-.connect__node .node-dot { width: 34px; height: 34px; box-shadow: 0 0 0 10px rgba(143, 208, 214, .18); }
-.connect__node .node-dot--warm { box-shadow: 0 0 0 10px rgba(240, 138, 98, .2); }
-.connect__label { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
-.connect__track { position: relative; flex: 1; display: flex; align-items: center; min-height: 80px; margin-bottom: 2.6rem; }
-.connect__line {
-  position: absolute; left: -10px; right: -10px; top: 50%; height: 3px; margin-top: -1.5px;
-  background: linear-gradient(90deg, var(--c-agua), var(--c-arena) 50%, var(--c-atardecer));
-  transform-origin: left center; border-radius: 3px;
-}
-.connect__channels { position: relative; display: flex; justify-content: space-evenly; width: 100%; gap: .5rem; flex-wrap: nowrap; }
-.connect__why { font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.5; max-width: 52ch; color: var(--text-on-dark-muted); }
-.connect__why strong { color: var(--text-on-dark); font-family: var(--font-display); }
-.connect__why em { font-style: normal; color: var(--c-atardecer-claro); }
-
-.connect.is-pinned { padding-block: 0; }
-.connect.is-pinned .connect__pin { min-height: 100vh; padding-block: 90px 40px; }
-
-@media (max-width: 860px) {
-  .connect__scene { flex-direction: column; align-items: flex-start; gap: 0; }
-  .connect__node { flex-direction: row; width: auto; gap: 1rem; }
-  .connect__track { flex-direction: column; align-items: flex-start; width: 100%; padding: 1.5rem 0 1.5rem 3.5rem; margin: 0; }
-  .connect__line {
-    left: 16px; right: auto; top: -6px; bottom: -6px; width: 3px; height: auto; margin: 0;
-    background: linear-gradient(180deg, var(--c-agua), var(--c-arena) 50%, var(--c-atardecer));
-    transform-origin: center top;
-  }
-  .connect__channels { flex-direction: column; align-items: flex-start; gap: .8rem; }
-}
-
 /* ---------- 2. QUÉ HACEMOS ---------- */
 .services { padding-block: clamp(5rem, 10vw, 8rem); overflow: hidden; }
 .services__head { position: relative; }

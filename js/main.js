@@ -196,7 +196,7 @@
   /* ---------- Movimiento reducido: fades suaves con IntersectionObserver ---------- */
   function initReducedFades() {
     if (!('IntersectionObserver' in window)) return;
-    const els = $$('.section-title, .section-lead, .value, .aud-card, .dash, .person, .form, .connect__scene, .connect__why, .service-card');
+    const els = $$('.section-title, .section-lead, .value, .aud-card, .dash, .person, .form, .service-card');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
@@ -309,22 +309,6 @@
       gsap.to('.hero__brand', { yPercent: -8, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero__photo', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-      // 1. Conectamos: sección fijada
-      const sec = $('.connect');
-      sec.classList.add('is-pinned');
-      const chips = $$('.connect__channels .chip', sec);
-      const tl = gsap.timeline({
-        defaults: { ease: 'power2.out' },
-        scrollTrigger: { trigger: sec, start: 'top top', end: '+=220%', pin: true, scrub: 0.7, anticipatePin: 1 },
-      });
-      tl.from($$('.connect__node', sec), { scale: 0.4, opacity: 0, duration: 0.5, stagger: 0.2 })
-        .from($('.connect__line', sec), { scaleX: 0, duration: 3, ease: 'none' }, 'line');
-      chips.forEach((chip, i) => {
-        tl.from(chip, { opacity: 0, y: 26, scale: 0.6, duration: 0.35, ease: 'back.out(2)' }, `line+=${(3 * (i + 0.6)) / chips.length - 0.2}`);
-      });
-      tl.from($('.connect__explain', sec), { opacity: 0, y: 40, duration: 0.8 }, '+=0.2')
-        .to({}, { duration: 0.6 });
-
       // 2. Qué hacemos: scroll horizontal fijado
       const svc = $('.services');
       svc.classList.add('is-horizontal');
@@ -348,19 +332,11 @@
       // 6. Línea entre Celi y Victor
       gsap.from('.team__link', { scaleX: 0, duration: 1, ease: 'power2.inOut', scrollTrigger: { trigger: '.team__grid', start: 'top 75%', once: true } });
 
-      return () => { sec.classList.remove('is-pinned'); svc.classList.remove('is-horizontal'); };
+      return () => { svc.classList.remove('is-horizontal'); };
     });
 
     /* ----- MOBILE: animaciones livianas, sin pin; el carrusel es nativo ----- */
     mm.add('(max-width: 860px)', () => {
-      const sec = $('.connect');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.connect__scene', start: 'top 75%', once: true } });
-      tl.from($('.connect__node--brand', sec), { opacity: 0, x: -20, duration: 0.5 })
-        .from($('.connect__line', sec), { scaleY: 0, duration: 1.2, ease: 'power1.inOut' })
-        .from($$('.connect__channels .chip', sec), { opacity: 0, x: -16, duration: 0.4, stagger: 0.15 }, '-=1')
-        .from($('.connect__node--clients', sec), { opacity: 0, x: -20, duration: 0.5 }, '-=0.3');
-      gsap.from('.connect__explain', { opacity: 0, y: 30, duration: 0.8, scrollTrigger: { trigger: '.connect__explain', start: 'top 90%', once: true } });
-
       dashTimeline({ trigger: '.dash', start: 'top 80%', once: true });
       gsap.from('.team__link', { scaleY: 0, duration: 0.8, scrollTrigger: { trigger: '.team__link', start: 'top 90%', once: true } });
     });
