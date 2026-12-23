@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA DE ARTÍCULO. Para publicar uno nuevo:
+  1. Copiar esta carpeta dentro de /blog/ y ponerle de nombre la URL corta, en minúsculas, sin acentos
+     y con guiones. Ejemplo: /blog/como-medir-el-retorno-de-tu-publicidad/
+  2. Reemplazar todos los [placeholders], también los del <head>.
+  3. Borrar la línea <meta name="robots" content="noindex">: si queda, Google no muestra el artículo.
+  4. Agregar el artículo a blog.html y a sitemap.xml.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>[Título del artículo: 50 a 60 caracteres en total] | API</title>
+  <meta name="description" content="[Descripción del artículo para buscadores: entre 140 y 160 caracteres con la idea principal.]">
+  <link rel="canonical" href="https://apimarketingdigital.com/blog/[url-del-articulo]/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_419">
+  <meta property="og:site_name" content="API Marketing Digital">
+  <meta property="og:url" content="https://apimarketingdigital.com/blog/[url-del-articulo]/">
+  <meta property="og:title" content="[Título del artículo]">
+  <meta property="og:description" content="[Descripción del artículo para buscadores: entre 140 y 160 caracteres con la idea principal.]">
+  <!-- Reemplazar por la imagen del artículo (1200×630) cuando la tenga -->
+  <meta property="og:image" content="https://apimarketingdigital.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[Descripción de la imagen principal]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[Título del artículo]">
+  <meta name="twitter:description" content="[Descripción del artículo para buscadores: entre 140 y 160 caracteres con la idea principal.]">
+  <meta name="twitter:image" content="https://apimarketingdigital.com/img/og-image.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../medicion.js" defer></script>
+  <script src="../../menu.js" defer></script>
+  <script>try{if(!sessionStorage.getItem("api-intro")){sessionStorage.setItem("api-intro","1");document.documentElement.classList.add("con-intro")}}catch(e){}</script>
+
+  <!-- Completar los [placeholders] antes de publicar -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "mainEntityOfPage": "https://apimarketingdigital.com/blog/[url-del-articulo]/",
+    "headline": "[Título del artículo]",
+    "description": "[Descripción del artículo]",
+    "image": "https://apimarketingdigital.com/img/og-image.png",
+    "datePublished": "[AAAA-MM-DD]",
+    "author": { "@type": "Person", "name": "[Autor]" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "API Marketing Digital",
+      "url": "https://apimarketingdigital.com/",
+      "logo": { "@type": "ImageObject", "url": "https://apimarketingdigital.com/img/icono-api.png" }
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <div class="intro" hidden aria-hidden="true"><div class="intro-box"><img src="../../logo-blanco.svg" alt="" width="88" height="55"><span class="intro-bar"></span></div></div>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../../index.html"><img src="../../logo.svg" alt="API Marketing Digital" width="64" height="40"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" hidden><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="../../index.html#servicios">Servicios</a></li>
+          <li><a href="../../index.html#como-trabajamos">Cómo trabajamos</a></li>
+          <li><a href="../../index.html#laboratorio">Laboratorio</a></li>
+          <li><a href="../../blog.html" aria-current="page">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <article class="article">
+      <div class="container">
+        <div class="reading">
+          <a class="text-link article-back" href="../../blog.html">← Volver al blog</a>
+          <p class="eyebrow">[Categoría]</p>
+          <h1 class="page-title">[Título del artículo]</h1>
+          <p class="article-meta"><time datetime="[AAAA-MM-DD]">[Fecha]</time> · [Autor]</p>
+
+          <div class="article-cover" role="img" aria-label="[Descripción de la imagen principal]">[Imagen principal]</div>
+
+          <div class="prose">
+            <p>[Párrafo de introducción: qué problema resuelve este artículo y para quién es.]</p>
+            <p>[Segundo párrafo de introducción.]</p>
+
+            <h2>[Subtítulo de la primera sección]</h2>
+            <p>[Párrafo de desarrollo.]</p>
+            <ul>
+              <li>[Punto de la lista]</li>
+              <li>[Punto de la lista]</li>
+              <li>[Punto de la lista]</li>
+            </ul>
+
+            <h2>[Subtítulo de la segunda sección]</h2>
+            <p>[Párrafo de desarrollo.]</p>
+            <blockquote>
+              <p>[Cita destacada]</p>
+            </blockquote>
+            <p>[Párrafo de desarrollo.]</p>
+
+            <h2>[Subtítulo de cierre]</h2>
+            <p>[Párrafo de conclusión con la idea principal que debería quedarle al lector.]</p>
+          </div>
+
+          <!-- Reemplazar cada href por la carpeta del otro artículo: ../url-del-articulo/ -->
+          <nav class="related" aria-labelledby="relacionados">
+            <h2 id="relacionados">Sigue leyendo</h2>
+            <ul>
+              <li><a class="text-link" href="../../blog.html">[Título del artículo relacionado 1]</a></li>
+              <li><a class="text-link" href="../../blog.html">[Título del artículo relacionado 2]</a></li>
+            </ul>
+          </nav>
+
+          <aside class="article-cta">
+            <h2>¿Te sirvió? Hablemos de <em>tu negocio</em>.</h2>
+            <p>Cuéntanos sobre tu negocio y te decimos cómo podemos ayudarte.</p>
+            <a class="btn btn-primary" href="../../index.html#contacto">Diagnóstico digital gratis</a>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="../../index.html"><img src="../../logo-blanco.svg" alt="API Marketing Digital" width="64" height="40" loading="lazy"></a>
+          <p class="footer-tagline">Más ventas, menos ruido.</p>
+        </div>
+        <nav class="footer-col" aria-label="Secciones">
+          <p class="footer-title">Navegación</p>
+          <ul class="footer-links">
+            <li><a href="../../index.html#servicios">Servicios</a></li>
+            <li><a href="../../index.html#como-trabajamos">Cómo trabajamos</a></li>
+            <li><a href="../../index.html#laboratorio">Laboratorio</a></li>
+            <li><a href="../../blog.html">Blog</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <p class="footer-title">Contacto</p>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/5493795024841" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8.1 19.3z"/><path d="M9 8.2c0 3.6 3.2 6.8 6.8 6.8l1.1-1.6-2.1-1-1 .9a4.9 4.9 0 0 1-2.7-2.7l.9-1-1-2.1z"/></svg><span>WhatsApp</span><span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+            <li><a href="https://www.instagram.com/api.marketingdigital/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg><span>Instagram</span><span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 API Marketing Digital</p>
+        <a href="../../politica-de-privacidad.html">Política de privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../animaciones.js" defer></script>
+</body>
+</html>
