@@ -1,0 +1,24 @@
+# API Marketing Digital
+
+> API Marketing Digital es una agencia de marketing digital para empresas de Latinoamérica y España. Se ocupa de la estrategia, la publicidad, la web, la marca y las redes de cada negocio, con planes a medida y medición de resultados.
+
+## Servicios
+
+- Publicidad: campañas en Google, Meta (Instagram y Facebook), ChatGPT, TikTok y LinkedIn, medidas por ventas.
+- Página web: diseño de páginas web claras y rápidas, pensadas para convertir.
+- Marca: diseño de marca para una identidad coherente en todos los canales.
+- Redes: gestión de redes sociales, con estrategia de contenido mensual y gestión de comunidad.
+
+## Cómo trabaja
+
+- Mes 1: revisa la medición (píxel, GA4, conversiones), analiza la presencia digital del negocio y arma un plan a medida.
+- Todas las semanas: reunión de seguimiento para repasar las campañas y decidir los próximos pasos.
+- Todos los meses: crea y mejora las campañas, y explica qué está pasando.
+- Cada 3 meses: mide el retorno de la inversión y ajusta el plan.
+- Planes: no hay paquetes fijos. Después del análisis del primer mes, propone solo las plataformas y los servicios que el negocio necesita.
+
+## Páginas principales
+
+- [Inicio](https://apimarketingdigital.com/): servicios, forma de trabajo, casos y preguntas frecuentes.
+- [Contacto](https://apimarketingdigital.com/#contacto): formulario para pedir tu diagnóstico digital gratis.
+- [Política de privacidad](https://apimarketingdigital.com/politica-de-privacidad): qué datos recopila el sitio y cómo los usa.
