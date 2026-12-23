@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Agregar acá cada artículo nuevo del blog. La plantilla /blog/articulo-ejemplo/ no va. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://apimarketingdigital.com/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <!-- Blog sin publicar: al tener artículos, agregar https://apimarketingdigital.com/blog -->
+  <url>
+    <loc>https://apimarketingdigital.com/politica-de-privacidad</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+</urlset>
