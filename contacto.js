@@ -122,6 +122,43 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
       });
   }
 
+  // Teléfono en formato E.164. En Argentina siempre queda +54 9 + área + número (sin 0 ni 15)
+  function telefonoE164() {
+    const valor = telefono.value.trim();
+    let digitos = valor.replace(/\D/g, "");
+    if (/^(\+|00)/.test(valor)) return "+" + digitos.replace(/^00/, ""); // país fuera de la lista
+    if (pais.value !== "IT") digitos = digitos.replace(/^0+/, ""); // en Italia el 0 es parte del número
+    if (pais.value === "AR") {
+      digitos = digitos.replace(/^9(?=\d{10})/, "").replace(/^0/, "");
+      if (digitos.length === 12) digitos = digitos.replace(/^(\d{2,4})15(\d{6,8})$/, "$1$2");
+      if (digitos.length !== 10) return ""; // incompleto: mejor no mandarlo que mandarlo mal
+      digitos = "9" + digitos;
+    }
+    return "+" + codigoPais() + digitos;
+  }
+
+  // Datos para las conversiones avanzadas. Lo que viene vacío no se incluye
+  function armarUserData(datos) {
+    const nombres = datos.nombre.toLowerCase().split(/\s+/);
+    const paisEnLista = !/^(\+|00)/.test(telefono.value.trim());
+    const sinVacios = function (objeto) {
+      return Object.fromEntries(Object.entries(objeto).filter(function (par) { return par[1]; }));
+    };
+    return sinVacios({
+      email: datos.email.toLowerCase().replace(/\s/g, ""),
+      phone_number: telefonoE164(),
+      address: sinVacios({
+        first_name: nombres[0],
+        last_name: nombres.slice(1).join(" "),
+        country: paisEnLista ? pais.value : ""
+      })
+    });
+  }
+
+  function idUnico() {
+    return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
+  }
+
   function mostrarEstado(texto, esError) {
     estado.textContent = texto;
     estado.classList.toggle("es-error", !!esError);
@@ -148,6 +185,8 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     });
     datos.telefono = telefonoCompleto();
 
+    const userData = armarUserData(datos); // solo va en el dataLayer: no se guarda en el navegador
+
     const envio = enviarAlSheet(datos).then(function () { return true; }).catch(function (error) {
       console.warn("contacto.js: no se pudo enviar al Sheet.", error);
     });
@@ -167,7 +206,7 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     }
 
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "generate_lead", form: "contacto" });
+    window.dataLayer.push({ event: "generate_lead", lead_id: idUnico(), user_data: userData });
     form.reset();
     mostrarCodigo();
     mostrarEstado("¡Gracias! Recibimos tu mensaje y te escribiremos pronto.");
