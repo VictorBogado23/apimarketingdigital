@@ -1,10 +1,11 @@
-/* Formulario de contacto: valida, guarda en Google Sheets, avisa a GTM y abre WhatsApp */
+/* Formulario de contacto: valida, guarda en Google Sheets, manda un email (Web3Forms), avisa a GTM y abre WhatsApp */
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyS8-zGKK8gcFdItnwLjdMgQY95PPQ51on5KshILCUVqZEXc3VKcx4RlIiJlXa8YDtaXA/exec"; // termina en /exec (pasos en apps-script/Code.gs)
 const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa.me de todas las páginas
+const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública de web3forms.com: define a qué email llegan los avisos
 
 (function () {
-  const ESPERA_MAXIMA = 3000; // ms que esperamos al Sheet antes de ir a WhatsApp
+  const ESPERA_MAXIMA = 3000; // ms que esperamos al Sheet y al email antes de ir a WhatsApp
 
   const form = document.getElementById("form-contacto");
   if (!form) return;
@@ -106,6 +107,20 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
     });
   }
 
+  function enviarPorEmail(datos) {
+    const cuerpo = new FormData();
+    cuerpo.append("access_key", WEB3FORMS_KEY);
+    cuerpo.append("subject", "Nuevo contacto de la web: " + datos.nombre + " (" + datos.empresa + ")");
+    cuerpo.append("from_name", "Web de API Marketing Digital");
+    Object.keys(datos).forEach(function (nombre) {
+      if (datos[nombre]) cuerpo.append(nombre, datos[nombre]); // los opcionales vacíos no se mandan
+    });
+    return fetch("https://api.web3forms.com/submit", { method: "POST", keepalive: true, body: cuerpo })
+      .then(function (respuesta) {
+        if (!respuesta.ok) throw new Error("Web3Forms respondió " + respuesta.status);
+      });
+  }
+
   // Al corregir un campo marcado, el error se va solo
   form.addEventListener("input", function (e) {
     if (e.target.getAttribute("aria-invalid") && !buscarError(e.target)) mostrarError(e.target, "");
@@ -129,12 +144,15 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
     const envio = enviarAlSheet(datos).catch(function (error) {
       console.warn("contacto.js: no se pudo enviar al Sheet.", error);
     });
+    const email = enviarPorEmail(datos).catch(function (error) {
+      console.warn("contacto.js: no se pudo enviar el email.", error);
+    });
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "generate_lead", form: "contacto" });
 
-    // Lo que pase primero: el Sheet responde, falla o se cumplen los 3 segundos
-    await Promise.race([envio, new Promise(function (listo) { setTimeout(listo, ESPERA_MAXIMA); })]);
+    // Lo que pase primero: terminan los dos envíos (bien o mal) o se cumplen los 3 segundos
+    await Promise.race([Promise.all([envio, email]), new Promise(function (listo) { setTimeout(listo, ESPERA_MAXIMA); })]);
 
     let mensaje = "Hola, soy " + datos.nombre + ", de " + datos.empresa + " (" + datos.rubro + "). " +
       "Vengo de la web de API y me gustaría empezar el análisis de mi negocio.";
