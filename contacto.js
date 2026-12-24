@@ -32,27 +32,43 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     form.querySelector(".tel-codigo").textContent = "+" + codigoPais();
   }
 
-  // Si la persona escribe o pega el número con su propio código (+54 o 0054), se elige ese país
-  function separarCodigo() {
-    const valor = telefono.value.trim();
-    if (!/^(\+|00)/.test(valor)) return;
-    const digitos = valor.replace(/\D/g, "").replace(/^00/, "");
-    let opcion = pais.selectedOptions[0]; // el +1 lo comparten varios países: si ya coincide, no se cambia
-    if (!digitos.startsWith(opcion.dataset.codigo)) {
-      opcion = Array.from(pais.options).find(function (o) { return digitos.startsWith(o.dataset.codigo); });
-    }
-    if (!opcion) return; // país fuera de la lista: el número queda como lo escribió
+  // El número ya viene con su código (+54... o 0054...)
+  function traeCodigo() {
+    return /^(\+|00)/.test(telefono.value.trim());
+  }
+
+  // Si trae código, se elige ese país en la lista; el número queda como lo escribió la persona
+  function elegirPais() {
+    if (!traeCodigo()) return;
+    const digitos = telefonoE164().slice(1);
+    if (digitos.startsWith(codigoPais())) return; // el +1 lo comparten varios países: si ya coincide, no se cambia
+    const opcion = Array.from(pais.options).find(function (o) { return digitos.startsWith(o.dataset.codigo); });
+    if (!opcion) return; // país fuera de la lista
     pais.value = opcion.value;
-    telefono.value = digitos.slice(opcion.dataset.codigo.length);
     mostrarCodigo();
   }
 
+  // Como lo lee una persona, para la hoja y el email
   function telefonoCompleto() {
     const valor = telefono.value.trim();
-    return /^(\+|00)/.test(valor) ? valor.replace(/^00/, "+") : "+" + codigoPais() + " " + valor;
+    return traeCodigo() ? valor.replace(/^00/, "+") : "+" + codigoPais() + " " + valor;
   }
 
-  telefono.addEventListener("change", separarCodigo);
+  // Formato E.164, para el dataLayer. Devuelve "" si el número argentino no queda en 10 dígitos
+  function telefonoE164() {
+    let digitos = telefono.value.replace(/\D/g, "");
+    if (traeCodigo()) return "+" + digitos.replace(/^00/, ""); // se respeta tal cual, solo limpio
+    digitos = digitos.replace(/^0/, ""); // prefijo nacional
+    if (pais.value === "AR") {
+      if (digitos.length === 11) digitos = digitos.replace(/^9/, "");
+      if (digitos.length === 12) digitos = digitos.replace(/^(\d{2,4})15(\d{6,8})$/, "$1$2");
+      if (digitos.length !== 10 || digitos.startsWith("15")) return ""; // si empieza con 15, falta el código de área
+      digitos = "9" + digitos;
+    }
+    return "+" + codigoPais() + digitos;
+  }
+
+  telefono.addEventListener("change", elegirPais);
   pais.addEventListener("change", function () {
     mostrarCodigo();
     if (telefono.getAttribute("aria-invalid")) mostrarError(telefono, buscarError(telefono));
@@ -69,9 +85,10 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
       return "Revisa el email: debería ser como nombre@empresa.com.";
     }
     if (campo.name === "telefono") {
-      const digitos = telefonoCompleto().replace(/\D/g, "");
-      // Con +1 son siempre 10 dígitos; el máximo internacional es 15, contando el código
-      if (digitos.startsWith("1") ? digitos.length !== 11 : digitos.length < 9 || digitos.length > 15) {
+      const digitos = telefonoE164().slice(1);
+      if (!digitos) return "Revisa el teléfono: código de área y número, 10 dígitos en total.";
+      // Entre 8 y 15 dígitos contando el código de país; con +1 son siempre 11
+      if (digitos.length < 8 || digitos.length > 15 || (digitos.startsWith("1") && digitos.length !== 11)) {
         return "Revisa el teléfono y el código de país: inclúyelo con código de área.";
       }
     }
@@ -122,35 +139,20 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
       });
   }
 
-  // Teléfono en formato E.164. En Argentina siempre queda +54 9 + área + número (sin 0 ni 15)
-  function telefonoE164() {
-    const valor = telefono.value.trim();
-    let digitos = valor.replace(/\D/g, "");
-    if (/^(\+|00)/.test(valor)) return "+" + digitos.replace(/^00/, ""); // país fuera de la lista
-    if (pais.value !== "IT") digitos = digitos.replace(/^0+/, ""); // en Italia el 0 es parte del número
-    if (pais.value === "AR") {
-      digitos = digitos.replace(/^9(?=\d{10})/, "").replace(/^0/, "");
-      if (digitos.length === 12) digitos = digitos.replace(/^(\d{2,4})15(\d{6,8})$/, "$1$2");
-      if (digitos.length !== 10) return ""; // incompleto: mejor no mandarlo que mandarlo mal
-      digitos = "9" + digitos;
-    }
-    return "+" + codigoPais() + digitos;
-  }
-
   // Datos para las conversiones avanzadas. Lo que viene vacío no se incluye
   function armarUserData(datos) {
     const nombres = datos.nombre.toLowerCase().split(/\s+/);
-    const paisEnLista = !/^(\+|00)/.test(telefono.value.trim());
+    const numero = telefonoE164();
     const sinVacios = function (objeto) {
       return Object.fromEntries(Object.entries(objeto).filter(function (par) { return par[1]; }));
     };
     return sinVacios({
       email: datos.email.toLowerCase().replace(/\s/g, ""),
-      phone_number: telefonoE164(),
+      phone_number: numero,
       address: sinVacios({
         first_name: nombres[0],
         last_name: nombres.slice(1).join(" "),
-        country: paisEnLista ? pais.value : ""
+        country: numero.startsWith("+" + codigoPais()) ? pais.value : "" // vacío si el país no está en la lista
       })
     });
   }
@@ -172,7 +174,7 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (boton.disabled) return;
-    separarCodigo();
+    elegirPais();
     if (!validar()) return;
 
     boton.disabled = true;
