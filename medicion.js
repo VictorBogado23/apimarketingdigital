@@ -1,16 +1,6 @@
-/* Medición: Google Tag Manager y clics en WhatsApp. Se carga en todas las páginas. */
-
-const GTM_ID = "[GTM-XXXXXXX]"; // reemplazar por el ID que pase Victor, sin corchetes. Mientras tanto, GTM no se carga.
+/* Medición: clics en WhatsApp. Google Tag Manager (GTM-W8TJW9F4) está en el <head> de cada página. */
 
 window.dataLayer = window.dataLayer || [];
-
-if (/^GTM-[A-Z0-9]+$/.test(GTM_ID)) {
-  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  const gtm = document.createElement("script");
-  gtm.async = true;
-  gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
-  document.head.appendChild(gtm);
-}
 
 /* Evento "whatsapp_click": cualquier link a WhatsApp, en cualquier página */
 document.addEventListener("click", function (e) {
