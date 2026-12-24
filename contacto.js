@@ -19,6 +19,44 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
     telefono: "Escribe tu teléfono."
   };
 
+  /* Teléfono con código de país (Estados Unidos por defecto) */
+  const pais = form.elements.pais;
+  const telefono = form.elements.telefono;
+
+  function codigoPais() {
+    return pais.selectedOptions[0].dataset.codigo;
+  }
+
+  function mostrarCodigo() {
+    form.querySelector(".tel-codigo").textContent = "+" + codigoPais();
+  }
+
+  // Si la persona escribe o pega el número con su propio código (+54 o 0054), se elige ese país
+  function separarCodigo() {
+    const valor = telefono.value.trim();
+    if (!/^(\+|00)/.test(valor)) return;
+    const digitos = valor.replace(/\D/g, "").replace(/^00/, "");
+    let opcion = pais.selectedOptions[0]; // el +1 lo comparten varios países: si ya coincide, no se cambia
+    if (!digitos.startsWith(opcion.dataset.codigo)) {
+      opcion = Array.from(pais.options).find(function (o) { return digitos.startsWith(o.dataset.codigo); });
+    }
+    if (!opcion) return; // país fuera de la lista: el número queda como lo escribió
+    pais.value = opcion.value;
+    telefono.value = digitos.slice(opcion.dataset.codigo.length);
+    mostrarCodigo();
+  }
+
+  function telefonoCompleto() {
+    const valor = telefono.value.trim();
+    return /^(\+|00)/.test(valor) ? valor.replace(/^00/, "+") : "+" + codigoPais() + " " + valor;
+  }
+
+  telefono.addEventListener("change", separarCodigo);
+  pais.addEventListener("change", function () {
+    mostrarCodigo();
+    if (telefono.getAttribute("aria-invalid")) mostrarError(telefono, buscarError(telefono));
+  });
+
   // Los errores se muestran debajo de cada campo, no con los globos del navegador
   form.noValidate = true;
 
@@ -29,8 +67,12 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
     if (campo.name === "email" && (!campo.validity.valid || !/@[^@\s]+\.[^@\s.]+$/.test(valor))) {
       return "Revisa el email: debería ser como nombre@empresa.com.";
     }
-    if (campo.name === "telefono" && valor.replace(/\D/g, "").length < 8) {
-      return "Revisa el teléfono: inclúyelo con código de área.";
+    if (campo.name === "telefono") {
+      const digitos = telefonoCompleto().replace(/\D/g, "");
+      // Con +1 son siempre 10 dígitos; el máximo internacional es 15, contando el código
+      if (digitos.startsWith("1") ? digitos.length !== 11 : digitos.length < 9 || digitos.length > 15) {
+        return "Revisa el teléfono y el código de país: inclúyelo con código de área.";
+      }
     }
     return "";
   }
@@ -71,7 +113,9 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    if (boton.disabled || !validar()) return;
+    if (boton.disabled) return;
+    separarCodigo();
+    if (!validar()) return;
 
     boton.disabled = true;
     boton.textContent = "Enviando...";
@@ -80,6 +124,7 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
     ["nombre", "empresa", "rubro", "web", "instagram", "email", "telefono", "mensaje"].forEach(function (nombre) {
       datos[nombre] = form.elements[nombre].value.trim();
     });
+    datos.telefono = telefonoCompleto();
 
     const envio = enviarAlSheet(datos).catch(function (error) {
       console.warn("contacto.js: no se pudo enviar al Sheet.", error);
@@ -104,5 +149,6 @@ const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa
   window.addEventListener("pageshow", function () {
     boton.disabled = false;
     boton.textContent = textoBoton;
+    mostrarCodigo();
   });
 })();

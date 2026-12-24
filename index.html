@@ -543,14 +543,56 @@
               <input id="rubro" name="rubro" type="text" placeholder="Ej.: universidad, tienda" aria-describedby="rubro-error" required>
               <span class="field-error" id="rubro-error" hidden></span>
             </div>
-            <div class="field field-half">
+            <div class="field">
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
               <span class="field-error" id="email-error" hidden></span>
             </div>
-            <div class="field field-half">
+            <div class="field">
               <label for="telefono">Teléfono</label>
-              <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Con código de área" aria-describedby="telefono-error" required>
+              <div class="tel">
+                <div class="tel-pais">
+                  <span class="tel-codigo" aria-hidden="true">+1</span>
+                  <select id="pais" name="pais" aria-label="Código de país" autocomplete="off">
+                    <option value="US" data-codigo="1" selected>Estados Unidos (+1)</option>
+                    <option value="DE" data-codigo="49">Alemania (+49)</option>
+                    <option value="AR" data-codigo="54">Argentina (+54)</option>
+                    <option value="AU" data-codigo="61">Australia (+61)</option>
+                    <option value="BO" data-codigo="591">Bolivia (+591)</option>
+                    <option value="BR" data-codigo="55">Brasil (+55)</option>
+                    <option value="CA" data-codigo="1">Canadá (+1)</option>
+                    <option value="CL" data-codigo="56">Chile (+56)</option>
+                    <option value="CN" data-codigo="86">China (+86)</option>
+                    <option value="CO" data-codigo="57">Colombia (+57)</option>
+                    <option value="CR" data-codigo="506">Costa Rica (+506)</option>
+                    <option value="CU" data-codigo="53">Cuba (+53)</option>
+                    <option value="EC" data-codigo="593">Ecuador (+593)</option>
+                    <option value="SV" data-codigo="503">El Salvador (+503)</option>
+                    <option value="ES" data-codigo="34">España (+34)</option>
+                    <option value="FR" data-codigo="33">Francia (+33)</option>
+                    <option value="GT" data-codigo="502">Guatemala (+502)</option>
+                    <option value="HN" data-codigo="504">Honduras (+504)</option>
+                    <option value="IN" data-codigo="91">India (+91)</option>
+                    <option value="IL" data-codigo="972">Israel (+972)</option>
+                    <option value="IT" data-codigo="39">Italia (+39)</option>
+                    <option value="JP" data-codigo="81">Japón (+81)</option>
+                    <option value="MX" data-codigo="52">México (+52)</option>
+                    <option value="NI" data-codigo="505">Nicaragua (+505)</option>
+                    <option value="NL" data-codigo="31">Países Bajos (+31)</option>
+                    <option value="PA" data-codigo="507">Panamá (+507)</option>
+                    <option value="PY" data-codigo="595">Paraguay (+595)</option>
+                    <option value="PE" data-codigo="51">Perú (+51)</option>
+                    <option value="PT" data-codigo="351">Portugal (+351)</option>
+                    <option value="PR" data-codigo="1">Puerto Rico (+1)</option>
+                    <option value="GB" data-codigo="44">Reino Unido (+44)</option>
+                    <option value="DO" data-codigo="1">República Dominicana (+1)</option>
+                    <option value="CH" data-codigo="41">Suiza (+41)</option>
+                    <option value="UY" data-codigo="598">Uruguay (+598)</option>
+                    <option value="VE" data-codigo="58">Venezuela (+58)</option>
+                  </select>
+                </div>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel-national" placeholder="Con código de área" aria-describedby="telefono-error" required>
+              </div>
               <span class="field-error" id="telefono-error" hidden></span>
             </div>
             <div class="field field-half">
