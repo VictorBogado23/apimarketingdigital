@@ -1,16 +1,16 @@
-/* Formulario de contacto: valida, guarda en Google Sheets, manda un email (Web3Forms), avisa a GTM y abre WhatsApp */
+/* Formulario de contacto: valida, guarda en Google Sheets, manda un email (Web3Forms) y avisa a GTM */
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyS8-zGKK8gcFdItnwLjdMgQY95PPQ51on5KshILCUVqZEXc3VKcx4RlIiJlXa8YDtaXA/exec"; // termina en /exec (pasos en apps-script/Code.gs)
-const WHATSAPP = "5493795024841"; // si cambia, actualizar también los links wa.me de todas las páginas
 const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública de web3forms.com: define a qué email llegan los avisos
 
 (function () {
-  const ESPERA_MAXIMA = 3000; // ms que esperamos al Sheet y al email antes de ir a WhatsApp
+  const ESPERA_MAXIMA = 15000; // ms que esperamos cada envío antes de darlo por fallido
 
   const form = document.getElementById("form-contacto");
   if (!form) return;
   const boton = form.querySelector('button[type="submit"]');
   const textoBoton = boton.textContent;
+  const estado = form.querySelector(".form-estado");
 
   const obligatorios = {
     nombre: "Escribe tu nombre.",
@@ -102,7 +102,8 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     return fetch(SHEET_URL, {
       method: "POST",
       mode: "no-cors",
-      keepalive: true, // si tarda más de 3 s, el envío sigue aunque ya estemos yendo a WhatsApp
+      keepalive: true, // el envío sigue aunque la persona cierre la página
+      signal: AbortSignal.timeout(ESPERA_MAXIMA),
       body: new URLSearchParams(datos)
     });
   }
@@ -115,10 +116,15 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     Object.keys(datos).forEach(function (nombre) {
       if (datos[nombre]) cuerpo.append(nombre, datos[nombre]); // los opcionales vacíos no se mandan
     });
-    return fetch("https://api.web3forms.com/submit", { method: "POST", keepalive: true, body: cuerpo })
+    return fetch("https://api.web3forms.com/submit", { method: "POST", keepalive: true, signal: AbortSignal.timeout(ESPERA_MAXIMA), body: cuerpo })
       .then(function (respuesta) {
         if (!respuesta.ok) throw new Error("Web3Forms respondió " + respuesta.status);
       });
+  }
+
+  function mostrarEstado(texto, esError) {
+    estado.textContent = texto;
+    estado.classList.toggle("es-error", !!esError);
   }
 
   // Al corregir un campo marcado, el error se va solo
@@ -134,6 +140,7 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
 
     boton.disabled = true;
     boton.textContent = "Enviando...";
+    mostrarEstado("");
 
     const datos = { fecha: new Date().toISOString() };
     ["nombre", "empresa", "rubro", "web", "instagram", "email", "telefono", "mensaje"].forEach(function (nombre) {
@@ -141,26 +148,29 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     });
     datos.telefono = telefonoCompleto();
 
-    const envio = enviarAlSheet(datos).catch(function (error) {
+    const envio = enviarAlSheet(datos).then(function () { return true; }).catch(function (error) {
       console.warn("contacto.js: no se pudo enviar al Sheet.", error);
     });
-    const email = enviarPorEmail(datos).catch(function (error) {
+    const email = enviarPorEmail(datos).then(function () { return true; }).catch(function (error) {
       console.warn("contacto.js: no se pudo enviar el email.", error);
     });
 
+    // El email confirma si llegó; el Sheet no puede confirmarlo, así que solo se usa si el email falla
+    const enviado = (await email) || (await envio);
+
+    boton.disabled = false;
+    boton.textContent = textoBoton;
+
+    if (!enviado) {
+      mostrarEstado("No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a victor.apimarketing@gmail.com.", true);
+      return;
+    }
+
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "generate_lead", form: "contacto" });
-
-    // Lo que pase primero: terminan los dos envíos (bien o mal) o se cumplen los 3 segundos
-    await Promise.race([Promise.all([envio, email]), new Promise(function (listo) { setTimeout(listo, ESPERA_MAXIMA); })]);
-
-    let mensaje = "Hola, soy " + datos.nombre + ", de " + datos.empresa + " (" + datos.rubro + "). " +
-      "Vengo de la web de API y me gustaría empezar el análisis de mi negocio.";
-    // Web, Instagram y "¿Qué te gustaría lograr?" son opcionales: solo se suman si la persona los completó
-    if (datos.web) mensaje += "\nMi web: " + datos.web;
-    if (datos.instagram) mensaje += "\nMi Instagram: " + datos.instagram;
-    if (datos.mensaje) mensaje += "\nQué me gustaría lograr: " + datos.mensaje;
-    window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+    form.reset();
+    mostrarCodigo();
+    mostrarEstado("¡Gracias! Recibimos tu mensaje y te escribiremos pronto.");
   });
 
   // Si la persona vuelve con "Atrás", el botón tiene que estar listo para usarse

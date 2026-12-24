@@ -1284,6 +1284,9 @@ h2 {
 .field [aria-invalid="true"] { border-color: #B42318; }
 .field-error { font-size: 14px; line-height: 1.4; color: #B42318; }
 .form .btn:disabled { opacity: .7; cursor: wait; }
+.form-estado { font-size: 15px; font-weight: 600; text-align: center; color: var(--verde); }
+.form-estado:empty { display: none; }
+.form-estado.es-error { color: #B42318; }
 .form-legal {
   font-size: 13px;
   color: var(--gris);

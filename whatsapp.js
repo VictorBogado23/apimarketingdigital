@@ -3,7 +3,7 @@
    No guarda los datos: publica "walead_submit" en el dataLayer y GTM decide adónde van. */
 
 window.WALEAD_CONFIG = {
-  phone: "5493795024841", // si cambia, actualizar también contacto.js y los links wa.me
+  phone: "5493795024841", // único lugar del sitio que lleva a WhatsApp
   name: "API Marketing Digital",
   color: "#0CC0DF",
   theme: "light",
