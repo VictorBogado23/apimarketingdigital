@@ -1,7 +1,7 @@
 /* Formulario de contacto: valida, guarda en Google Sheets, manda un email (Web3Forms) y avisa a GTM */
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyS8-zGKK8gcFdItnwLjdMgQY95PPQ51on5KshILCUVqZEXc3VKcx4RlIiJlXa8YDtaXA/exec"; // termina en /exec (pasos en apps-script/Code.gs)
-const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública de web3forms.com: define a qué email llegan los avisos
+const WEB3FORMS_KEY = "ea29e10b-eb49-427e-ab5a-84d4f1fae4b9"; // clave pública de web3forms.com: define a qué email llegan los avisos
 
 (function () {
   const ESPERA_MAXIMA = 15000; // ms que esperamos cada envío antes de darlo por fallido
