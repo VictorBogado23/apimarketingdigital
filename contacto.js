@@ -203,7 +203,7 @@ const WEB3FORMS_KEY = "059ea956-91ec-4774-a98d-caf11a422bbc"; // clave pública 
     boton.textContent = textoBoton;
 
     if (!enviado) {
-      mostrarEstado("No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a victor.apimarketing@gmail.com.", true);
+      mostrarEstado("No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a contacto@apimarketingdigital.com.", true);
       return;
     }
 
